@@ -199,6 +199,14 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
 .fear .lst li{background:var(--cream);border-radius:14px;padding:13px 16px;color:var(--deep)}
 .fear .lst b{color:var(--rose)}
 .fear .btn2{display:table;margin:0 auto;background:var(--rose);color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px}
+.rtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;margin:0 -22px 10px;padding-inline:22px;scrollbar-width:none;text-align:right}
+.rtrack::-webkit-scrollbar{display:none}
+.rq{flex:0 0 82%;scroll-snap-align:center;background:#fff;border-radius:20px;padding:20px 18px 16px;margin:0;box-shadow:0 8px 24px rgba(92,60,63,.09);display:flex;flex-direction:column;gap:10px}
+@media(min-width:760px){.rq{flex-basis:46%}}@media(min-width:1000px){.rq{flex-basis:31%}}
+.rq .tag{align-self:flex-start;background:var(--cream);color:var(--rose);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+.rq blockquote{margin:0;color:var(--deep);line-height:1.9;font-size:15.5px;flex:1}
+.rq figcaption{font-size:13px;color:var(--rose);opacity:.85}
+.rnote{font-size:13px;opacity:.75;margin:0 auto 22px;max-width:520px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -359,7 +367,22 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
  <div class="wrap rv">
   <span class="eyebrow" style="text-align:center">STUDENTS · REVIEWS</span>
   <h2 class="title">طالباتي… كلامهن وشغلهن</h2>
-  <p class="sub" style="margin-inline:auto;margin-bottom:24px">شوفي بنفسج شنو كالوا المتدربات، وشنو طبّقوا من أول أسبوعين بالدورة.</p>
+  <p class="sub" style="margin-inline:auto;margin-bottom:24px">اسحبي يمين ويسار واقري بنفسج شنو كالن، وتحتها شغلهن من أول أسبوعين.</p>
+  <div class="rtrack">
+   <figure class="rq"><span class="tag">اشتغلت أول فستان</span><blockquote>«لن اني خياطي جان بس دشاديش بيت والحمدلله بفضلك من بعد رب العالمين اشتغلت اول فستان والحمدلله كانت النتيجه روعه… واليوم الحمدلله اجتني طلبيات»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">تدرس وهي بالدوام</span><blockquote>«كل الشكر لحضرتك رغم اني مشتركه جديده كلش حبيت شرحك… بالدوام وكاعد اكتب واشوف المحاضرات»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">جرّبت قبله 5 مصممين</span><blockquote>«رئي بالدوره انو انه دخلت عند خمس مصممين قبلك واقسم بالله راحت فلوسي على الفاضي بس مثل كورسك الشرح والدقه ماشف»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">خياطة من 20 سنة</span><blockquote>«كل الكلمات قليله بحقك استاذنا ...رغم من اكثر من عشرين سنه خياطه بدات من الصفر معك..كل اسرار التصميم بطريقه مبسطه»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">قوانين أبسط</span><blockquote>«استاذ امانة هواي شفت مقاطع ع يوتيوب وقوانين صعبة جدًا لكن من دخلت عندك فرق شاسع وقليل قوانين»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">عن السعر</span><blockquote>«ممتنة الك هواي ولك جزيل الشكر والامتنان مبلغ الدورة زهيد مقابل الي تقدمه الي من تعاون»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">عن المتابعة</span><blockquote>«انت فاستاذ متعاون وخلوق جدًا واي شي احتاجه منك حتى لو خارج الدورة تجاوبني وسريع بجاوبك»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">كانت تتلخبط بالفيديوهات</span><blockquote>«جنت دائما اشاهد فيديوهات كل شخص طريقة شكل واتلخبط… بس لما شفت طريقتك اتأكد دقيقة ونظيفة وبسيطة كلش فرحت واستفاديت وعرفت نفسي بالمكان الصح»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">بعد شهر</span><blockquote>«تقريب صار شهر من شتركت شرحك ولا غلطه توصل المعلومه بسهوله وأسلوبك جدا راقي شكرا استاذ»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">مبتدئة</span><blockquote>«احنه كلنا تقريبا مبتدائات بس كلنا متفقين انو اكو سلاسة مو عاديه بشرح وتبسيط الشرح… وسعرها لدوره احس لاشي كدام كل الاشياء الموجوده»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">ما ندمت</span><blockquote>«شرح مفصل من الصفر… وتساعدنا بادق التفاصيل الله يسعدك ويرزقك ماندمت على الاشتراك»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+   <figure class="rq"><span class="tag">عن الأمانة</span><blockquote>«مصداقيتك وامانتك بمرتبه الاولى عاشت ايدك ع شرح وايصال الفكرة وتصوير وضوح الفيديوهات»</blockquote><figcaption>طالبة بالدورة</figcaption></figure>
+  </div>
+  <p class="rnote">كلام حقيقي من طالباتي، منقول بكلماتهن من رسائلهن وردودهن على ستوري آراء الطالبات.</p>
   <div class="hl">
    <a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTI1NjIxMjU1NDcxMDcw?bqrl=MTZucTZhOGZ5dDZ4Ng=="><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><b>كلام المتدربات</b><small>آراء حقيقية</small></a>
    <a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTM0NzI1MTkyNzkwMDg3?evlk=cWpjMTlzMGp4MXFv"><span>1</span><b>أول أسبوع</b><small>من تطبيق الطالبات</small></a>
