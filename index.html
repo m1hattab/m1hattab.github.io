@@ -180,6 +180,12 @@ details p{padding:0 0 16px;font-size:16px;color:#5a4446}
 .final .title{margin-bottom:10px}
 .final p{opacity:.9;margin-bottom:26px}
 footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:14px;opacity:.95}
+/* scroll hint */
+.more{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:21;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(92,60,63,.9);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 18px 7px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.18);transition:opacity .4s,transform .4s}
+.more svg{width:18px;height:18px;animation:bob 1.4s ease-in-out infinite}
+.more.off{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.more svg{animation:none}}
 /* sticky bar */
 .bar{position:fixed;bottom:0;inset-inline:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(92,60,63,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .35s}
 .bar.on{transform:none}
@@ -516,6 +522,8 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
 
 <a class="fab" href="demo.html" aria-label="جرّبي برنامج الباترونات"><span class="i"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8l8 5h12l8-5 6 18-8 5v25H20V31l-8-5z"/><path d="M32 13v43" stroke-dasharray="4 5"/></svg></span>جرّبي البرنامج</a>
 
+<a class="more" id="more" href="#gallery">شوفي التفاصيل بالأسفل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+
 <div class="bar" id="bar">
  <div class="t">العرض قد ينتهي قريباً<br><b>150 ألف</b> <s style="opacity:.6">250 ألف</s></div>
  <a class="cta js-sub" href="https://ig.me/m/m1.hattab">احجزي مقعدج</a>
@@ -529,6 +537,8 @@ document.querySelectorAll('.rv,.draw').forEach(el=>io.observe(el));
 const bar=document.getElementById('bar'),hero=document.querySelector('.hero'),fin=document.querySelector('.final');
 function upd(){const h=hero.getBoundingClientRect().bottom,f=fin.getBoundingClientRect().top;bar.classList.toggle('on',h<60&&f>innerHeight*.85);}
 addEventListener('scroll',upd,{passive:true});upd();
+// تلميح وجود تفاصيل بالأسفل: يختفي أول ما تبدي تنزل
+{const m=document.getElementById('more'),f=()=>m.classList.toggle('off',scrollY>120);addEventListener('scroll',f,{passive:true});f();}
 // أزرار المعرض
 {const tr=document.getElementById('track'),st=d=>tr.scrollBy({left:d*tr.clientWidth*.7,behavior:'smooth'});document.getElementById('gnext').onclick=()=>st(-1);document.getElementById('gprev').onclick=()=>st(1);}
 // نسخ رقم البطاقة
