@@ -213,6 +213,13 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
 .rq blockquote{margin:0;color:var(--deep);line-height:1.9;font-size:15.5px;flex:1}
 .rq figcaption{font-size:13px;color:var(--rose);opacity:.85}
 .rnote{font-size:13px;opacity:.75;margin:0 auto 22px;max-width:520px}
+.freel{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:15px;color:var(--gold);text-decoration:none}
+.freel span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--deep);font-size:11px;padding-inline-start:2px}
+.vbox{margin:18px auto 6px;max-width:330px;scroll-margin-top:20px}
+.vbox .tag{display:inline-block;background:var(--rose);color:#fff;font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:10px}
+.vfr{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--deep);box-shadow:0 12px 30px rgba(92,60,63,.25)}
+.vfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:14px;color:var(--deep);margin:10px 0 0;opacity:.85}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -245,6 +252,7 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
    </div>
    <p class="hint">الزر يفتح محادثة ويّاي على انستكرام، تسألين وتتأكدين قبل الدفع.</p>
    <a class="wa" href="https://wa.me/message/MQGS7MLKTBIWO1" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>تفضّلين واتساب؟ راسليني هنا</a>
+   <a class="freel" href="#free"><span>▶</span>شوفي درس مجاني قبل ما تشتركين</a>
   </div>
   <div class="portrait rv">
    <div class="outline"></div>
@@ -422,10 +430,15 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
   <div class="card rv">
    <h2 class="q" style="text-align:center;margin-inline:auto">خايفة ما تتعلمين أونلاين؟</h2>
    <p class="sub" style="margin:0 auto;text-align:center">هذا أكثر سؤال يوصلني… وجوابه يشغل طالباتي.</p>
+   <div id="free" class="vbox">
+    <span class="tag">درس مجاني من الدورة • 15 دقيقة</span>
+    <div class="vfr"><iframe src="https://player.vimeo.com/video/1248102597?title=0&byline=0&portrait=0&dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="درس مجاني من دورة المصمم مؤمل الحطاب"></iframe></div>
+    <p class="vcap">جرّبي بنفسج قبل ما تقررين: إذا فهمتي هذا الدرس، تكدرين تكملين للاحتراف.</p>
+   </div>
    <ul class="lst">
     <li><b>تعيدين الدرس شگد ما تحتاجين:</b> بالحضوري الشرح يمر مرة وحدة، هنا ترجعين لأي خطوة متى ما تريدين.</li>
     <li><b>ما تتعلمين وحدج:</b> ترسلين شغلچ وأصحّح أخطاءچ بنفسي لمدة سنة كاملة.</li>
-    <li><b>شوفي الدليل:</b> هذا شغل طالباتي من أول أسبوعين بالدورة.</li>
+    <li><b>جرّبي بنفسج:</b> شوفي الدرس المجاني فوق، وشغل طالباتي من أول أسبوعين.</li>
    </ul>
    <a class="btn2" href="#reviews">شوفي شغل الطالبات</a>
   </div>
