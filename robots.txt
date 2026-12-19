@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://m1hattab.github.io/sitemap.xml
+Sitemap: https://m1hattab.com/sitemap.xml
