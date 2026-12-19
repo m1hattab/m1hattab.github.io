@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="جرّبي مجاناً برنامج رسم الباترونات للمصمم مؤمل الحطاب: باترون الجسم والتنورة والبنطلون والكم حسب المقاس.">
+<title>برنامج الباترونات — نسخة تجريبية | مؤمل الحطاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#8d6365;--deep:#5c3c3f;--cream:#f6ecdd;--paper:#fbf5ec;--ink:#3b2527;--gold:#e9cfa6;--line:rgba(141,99,101,.35)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:Tajawal,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:16px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri",Tajawal,sans-serif;line-height:1.3}
+a{color:inherit;text-decoration:none}
+@media print{body{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header{background:var(--rose);color:var(--cream);padding:14px 16px 22px;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;opacity:.35;background-image:linear-gradient(rgba(246,236,221,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(246,236,221,.4) 1px,transparent 1px);background-size:34px 34px}
+header>*{position:relative}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;border:1px solid rgba(246,236,221,.45);border-radius:30px;padding:6px 14px;margin-bottom:14px}
+header h1{font-size:28px}
+header p{opacity:.92;font-size:15px}
+.tag{display:inline-block;background:var(--cream);color:var(--deep);font-weight:800;font-size:13px;border-radius:30px;padding:3px 12px;margin-top:10px}
+main{max-width:980px;margin:0 auto;padding:18px 16px 120px}
+.lbl{font-family:"El Messiri";font-weight:700;font-size:19px;color:var(--deep);margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.lbl b{width:28px;height:28px;border-radius:50%;background:var(--rose);color:var(--cream);display:grid;place-items:center;font-size:15px;font-family:Tajawal}
+.types{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.types::-webkit-scrollbar{display:none}
+.types button{flex:none;width:104px;border:1.5px dashed var(--line);background:#fff;border-radius:16px;padding:10px 6px;font:700 14px Tajawal;color:var(--deep);cursor:pointer}
+.types button svg{width:46px;height:56px;color:var(--rose);display:block;margin:0 auto 4px}
+.types button.on{background:var(--rose);color:var(--cream);border-style:solid;border-color:var(--rose)}
+.types button.on svg{color:var(--cream)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{width:52px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 16px Tajawal;color:var(--deep);cursor:pointer}
+.sizes button.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.view{margin-top:16px;background:#fff;border:1.5px dashed var(--line);border-radius:20px;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.bar .t{flex:1;font-weight:800;color:var(--deep)}
+.bar button{width:44px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font:800 20px Tajawal;color:var(--deep);cursor:pointer}
+.canvas{overflow:auto;-webkit-overflow-scrolling:touch;max-height:72vh;direction:ltr}
+.pcs{display:flex;gap:18px;padding:16px;align-items:flex-start;width:max-content;transform-origin:0 0}
+.pc{text-align:center}
+.pc h3{font-size:16px;color:var(--deep)}
+.pc small{display:block;font-size:12.5px;color:#8a6f70;margin-bottom:6px}
+.pc svg{display:block;height:auto;border-radius:8px;background:#fff;pointer-events:none}
+.wm{position:absolute;inset:52px 0 0;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.wm span{transform:rotate(-28deg);font:800 30px "El Messiri",Tajawal;color:rgba(141,99,101,.13);white-space:nowrap;line-height:2.2;text-align:center}
+.load{padding:60px 16px;text-align:center;color:#8a6f70}
+.info{display:grid;gap:10px;margin-top:14px}
+@media(min-width:760px){.info{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{background:#fff;border-radius:16px;padding:12px 14px;border:1px solid var(--line);font-size:14.5px}
+.box b{display:block;color:var(--deep);font-size:15px;margin-bottom:2px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:14px;padding:0 14px}
+summary{cursor:pointer;list-style:none;padding:13px 0;font-weight:800;color:var(--deep);display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--rose);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details ol{padding:0 20px 14px;display:grid;gap:6px;font-size:15px}
+.full{margin-top:22px;background:var(--rose);color:var(--cream);border-radius:22px;padding:22px 18px;position:relative}
+.full::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(246,236,221,.5);border-radius:16px;pointer-events:none}
+.full h2{font-size:24px;margin-bottom:6px}
+.full ul{list-style:none;display:grid;gap:6px;margin:12px 0 16px;font-size:15px}
+.full li::before{content:"✓ ";color:var(--gold);font-weight:800}
+.off{display:inline-block;background:var(--cream);color:var(--deep);font-weight:800;border-radius:30px;padding:4px 14px;font-size:15px}
+.cta{display:flex;justify-content:center;align-items:center;gap:8px;background:var(--cream);color:var(--deep);font-weight:800;font-size:18px;padding:14px;border-radius:50px;margin-top:6px;position:relative}
+.cta small{font-weight:500;font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+ <a class="back" href="index.html">→ رجوع لصفحة الدورة</a>
+ <h1>برنامج الباترونات</h1>
+ <p>يرسم الباترون بنفسه حسب المقاس، بطريقة المصمم مؤمل الحطاب.</p>
+ <span class="tag">نسخة تجريبية مجانية • للمشاهدة فقط</span>
+</header>
+<main>
+ <details open>
+  <summary>طريقة الاستخدام</summary>
+  <ol>
+   <li>اختاري نوع الباترون من الصور.</li>
+   <li>اختاري المقاس (من 34 إلى 60).</li>
+   <li>البرنامج يرسم القطع فوراً بحواف القص. الخط الأسود = خط القص، والخط الأحمر المتقطع = خط الخياطة.</li>
+   <li>كبّري وصغّري بأزرار + و −، واسحبي بإصبعج داخل الرسم حتى تتنقلين بين القطع.</li>
+  </ol>
+ </details>
+
+ <div class="lbl"><b>1</b>نوع الباترون</div>
+ <div class="types" id="types"></div>
+
+ <div class="lbl"><b>2</b>المقاس</div>
+ <div class="sizes" id="sizes"></div>
+
+ <div class="view">
+  <div class="bar"><span class="t" id="vt">—</span><button type="button" id="zo" aria-label="تصغير">−</button><button type="button" id="zi" aria-label="تكبير">+</button></div>
+  <div class="canvas" id="cv"><div class="load">جارٍ الرسم…</div></div>
+  <div class="wm" aria-hidden="true"><span>نسخة تجريبية<br>المصمم مؤمل الحطاب<br>نسخة تجريبية</span></div>
+ </div>
+ <div class="info" id="info"></div>
+
+ <section class="full">
+  <span class="off">خصم 50% لخريجات الدورة</span>
+  <h2>النسخة الكاملة من البرنامج</h2>
+  <ul>
+   <li>تدخلين قياسات الزبونة بنفسج، مو بس المقاسات الجاهزة</li>
+   <li>جاكيتات بأنواعها، ياقات، ونقل البنسات</li>
+   <li>11 نوع تنورة، و14 نوع بنطلون، و10 أنواع أكمام</li>
+   <li>طباعة الباترون بالمقاس الحقيقي على ورق A4</li>
+   <li>لوحة رسم مباشرة على القطع لتصريف الموديلات</li>
+  </ul>
+  <a class="cta" href="https://ig.me/m/m1.hattab">احجزي مقعدج بالدورة<small>(تنفتح محادثة على انستكرام)</small></a>
+ </section>
+</main>
+
+<script>
+{
+const TYPES=[
+ {k:'bodice',n:'الجسم (بودي)',d:'قطعتان: الأمام والخلف مع البنسات',ic:'<path d="M14 6l6 4h8l6-4 4 14-6 4v30H16V24l-6-4z"/><path d="M24 10v44" stroke-dasharray="3 3"/>'},
+ {k:'pencil',n:'تنورة مستقيمة',d:'تنورة قلم بالبنسات: أمام وخلف',ic:'<path d="M14 8h20l3 46H11z"/><path d="M19 8v10M29 8v10" stroke-dasharray="3 3"/>'},
+ {k:'circle',n:'تنورة كلوش',d:'نصف دائرة، قطعة واحدة على الطي',ic:'<path d="M18 8h12l16 46H2z"/><path d="M24 8v46" stroke-dasharray="3 3"/>'},
+ {k:'pants',n:'بنطلون نسائي',d:'أمام وخلف',ic:'<path d="M12 6h24l4 50H28l-4-30-4 30H8z"/>'},
+ {k:'sleeve',n:'كم ببنس',d:'قطعة واحدة مع بنس المعصم',ic:'<path d="M8 22C12 8 36 8 40 22l-6 34H14z"/><path d="M20 56l3-12 3 12" />'}];
+const SIZES=['34','36','38','40','42','44','46','48','50','52','54','56','58','60'];
+const $=id=>document.getElementById(id),cache={};
+let type='bodice',size='40',zoom=0;
+$('types').innerHTML=TYPES.map(t=>`<button type="button" data-k="${t.k}"><svg viewBox="0 0 48 62" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t.ic}</svg>${t.n}</button>`).join('');
+$('sizes').innerHTML=SIZES.map(s=>`<button type="button" data-s="${s}">${s}</button>`).join('');
+const mark=()=>{document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('on',b.dataset.k===type));document.querySelectorAll('#sizes button').forEach(b=>b.classList.toggle('on',b.dataset.s===size));};
+async function data(k){if(!cache[k]){const r=await fetch('p_'+k+'.json');cache[k]=await r.json();}return cache[k];}
+function fit(){const cv=$('cv'),p=cv.querySelector('.pcs');if(!p)return;const base=(cv.clientWidth-40)/ (p.dataset.w*1);const z=base*Math.pow(1.35,zoom);
+ p.querySelectorAll('svg').forEach(s=>{s.style.width=(s.dataset.w*z).toFixed(0)+'px';});}
+async function render(){mark();const t=TYPES.find(x=>x.k===type);$('vt').textContent=t.n+' — مقاس '+size;$('cv').innerHTML='<div class="load">جارٍ الرسم…</div>';
+ let d;try{d=(await data(type))[size];}catch(e){$('cv').innerHTML='<div class="load">تعذّر تحميل الرسم، حاولي مرة ثانية.</div>';return;}
+ $('cv').innerHTML=`<div class="pcs" data-w="${d.pieces.reduce((a,p)=>a+p.w,0)}">`+d.pieces.map(p=>`<div class="pc"><h3>${p.name}</h3><small>${p.cut}</small>${p.svg.replace('<svg ','<svg data-w="'+p.w+'" ')}</div>`).join('')+'</div>';
+ fit();
+ const info=[{b:'عدد القطع',v:d.pieces.length+' — '+d.pieces.map(p=>p.name).join(' و ')},{b:'ما يرسمه البرنامج',v:t.d}];
+ const dr=d.darts||{};if(type==='bodice')info.push({b:'البنسات (سم)',v:`الأمام ${dr.front.toFixed(1)} • الجانب ${dr.side.toFixed(1)} • الخلف ${dr.back.toFixed(1)}`});
+ else if(type==='pencil')info.push({b:'البنسات (سم)',v:`الجانب ${dr.side.toFixed(1)} • الخلف ${dr.back.toFixed(1)} • الأمام ${dr.front.toFixed(1)}`});
+ else if(type==='pants')info.push({b:'البنسات (سم)',v:`الأمام ${dr.front} • الخلف ${dr.back}`});
+ else info.push({b:'حواف القص',v:'مضافة تلقائياً حول القطعة'});
+ $('info').innerHTML=info.map(i=>`<div class="box"><b>${i.b}</b>${i.v}</div>`).join('');}
+$('types').onclick=e=>{const b=e.target.closest('button');if(b){type=b.dataset.k;zoom=0;render();}};
+$('sizes').onclick=e=>{const b=e.target.closest('button');if(b){size=b.dataset.s;render();}};
+$('zi').onclick=()=>{zoom=Math.min(5,zoom+1);fit();};
+$('zo').onclick=()=>{zoom=Math.max(-2,zoom-1);fit();};
+addEventListener('resize',fit);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.view'))e.preventDefault();});
+render();
+}
+</script>
+</body>
+</html>
