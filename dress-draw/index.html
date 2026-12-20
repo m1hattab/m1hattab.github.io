@@ -4,53 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>من خط القلم إلى الفستان | مؤمل الحطاب</title>
-<meta name="description" content="اسحبي الشاشة وشوفي فستان السهرة ينرسم خطوة بخطوة: خطوط القلم، الظلال، الألوان المائية ولمسات الذهب.">
-<meta name="theme-color" content="#7f5658">
+<meta name="description" content="اسحبي الشاشة وشوفي الموديل وفستان السهرة ينرسمون ضربة بضربة: خطوط القلم، الظلال، الألوان المائية ولمسات الذهب.">
+<meta name="theme-color" content="#f2e8db">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="strokes.json" as="fetch" crossorigin>
 <style>
 :root{--rose:#8d6365;--deep:#5c3c3f;--ink:#3b2527;--paper:#fbf5ec;--gold:#e9cfa6}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tajawal,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+body{font-family:Tajawal,Tahoma,sans-serif;background:#f2e8db;color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:"El Messiri",Tajawal,sans-serif;line-height:1.35;color:var(--deep)}
-.intro,.outro{min-height:88svh;display:grid;place-items:center;text-align:center;padding:40px 22px}
-.intro p,.outro p{max-width:30ch;margin:12px auto 0;opacity:.8}
+.intro,.outro{min-height:90svh;background:#f2e8db;display:grid;place-items:center;text-align:center;padding:40px 22px}
+.intro h1{font-size:clamp(28px,6vw,44px)}
+.intro p,.outro p{max-width:32ch;margin:12px auto 0;opacity:.8}
 .hint{margin-top:34px;font-size:14px;opacity:.65;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 .outro a{display:inline-block;margin-top:22px;background:var(--rose);color:var(--paper);padding:12px 26px;border-radius:40px;text-decoration:none;font-weight:700}
 
-/* ====== قسم رسم الفستان (انسخي من هنا) ====== */
-.dd{--dd-paper:#fbf5ec;position:relative;height:720svh;background:var(--dd-paper)}
-.dd-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,56px);padding:16px;overflow:hidden}
-.dd-stage{position:relative;height:min(90svh,calc((100vw - 32px) * 1265 / 756));aspect-ratio:756/1265;flex:none}
-.dd-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.dd-stage::after{content:"جارٍ تحضير الورق…";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#8d6365;transition:opacity .6s}
+/* ====== قسم رسم الموديل (انسخي من هنا) ====== */
+.dd{--dd-paper:#fcf7ef;position:relative;height:7200svh;background:#f2e8db}
+.dd-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,60px);padding:14px 16px;overflow:hidden}
+.dd-stage{position:relative;height:min(94svh,calc((100vw - 32px) * 1660 / 860));aspect-ratio:860/1660;flex:none}
+.dd-stage{border-radius:3px;box-shadow:0 1px 2px rgba(92,60,63,.12),0 10px 30px -8px rgba(92,60,63,.22);background:var(--dd-paper)}
+.dd-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:3px}
+.dd-tool{pointer-events:none}
+.dd-stage::after{content:"جاي نحضّر الورق والألوان…";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#8d6365;transition:opacity .6s;pointer-events:none}
 .dd-ready .dd-stage::after{opacity:0}
-.dd-fallback .dd-stage{background:url(color.jpg) center/contain no-repeat}
+.dd-fallback .dd-stage{background:url(final.jpg) center/contain no-repeat}
 .dd-fallback .dd-stage::after,.dd-fallback canvas{display:none}
-.dd-side{width:210px;flex:none}
-.dd-side h2{font-size:24px;margin-bottom:14px}
-.dd-steps{list-style:none;counter-reset:s}
-.dd-steps li{counter-increment:s;position:relative;padding:8px 34px 8px 0;font-size:15px;color:#3b2527;opacity:.38;transition:opacity .5s}
-.dd-steps li::before{content:counter(s);position:absolute;right:0;top:9px;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px}
-.dd-steps li.on{opacity:1;font-weight:700}
-.dd-steps li.done{opacity:.7}
-.dd-steps li.done::before{content:"✓";background:#8d6365;color:#fbf5ec;border-color:#8d6365}
-.dd-bar{margin-top:18px;height:2px;background:rgba(141,99,101,.18);border-radius:2px;overflow:hidden}
-.dd-bar i{display:block;height:100%;background:#8d6365;transform:scaleX(0);transform-origin:right}
-.dd-done{margin-top:16px;font-size:14px;color:#8d6365;opacity:0;transition:opacity .8s}
+.dd-side{width:230px;flex:none}
+.dd-side h2{font-size:24px;margin-bottom:6px}
+.dd-num{font-size:13px;color:#8d6365;letter-spacing:.3px}
+.dd-name{font-family:"El Messiri",Tajawal,sans-serif;font-size:21px;font-weight:700;color:#5c3c3f;min-height:1.5em;margin:2px 0 12px}
+.dd-segs{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;direction:rtl}
+.dd-segs span{height:4px;border-radius:2px;background:rgba(141,99,101,.18);overflow:hidden}
+.dd-segs i{display:block;height:100%;background:#8d6365;transform:scaleX(0);transform-origin:right}
+.dd-tip{margin-top:14px;font-size:13.5px;opacity:.7}
+.dd-done{margin-top:10px;font-size:14px;color:#8d6365;opacity:0;transition:opacity .8s}
 .dd-finished .dd-done{opacity:1}
 @media (max-width:720px){
- .dd-sticky{flex-direction:column;gap:8px;justify-content:center}
- .dd-stage{height:min(78svh,calc((100vw - 32px) * 1265 / 756))}
- .dd-side{width:auto;text-align:center}
- .dd-side h2,.dd-done{display:none}
- .dd-steps{display:flex;gap:6px;justify-content:center}
- .dd-steps li{padding:0;font-size:0}
- .dd-steps li::before{position:static;width:22px;height:22px;font-size:11px}
- .dd-steps li.on{font-size:13px;display:flex;align-items:center;gap:6px}
- .dd-bar{width:60vw;margin:8px auto 0}
+ .dd-sticky{flex-direction:column;gap:6px;justify-content:center;padding:8px 12px}
+ .dd-stage{height:min(80svh,calc((100vw - 24px) * 1660 / 860))}
+ .dd-side{width:min(92vw,420px);text-align:center}
+ .dd-side h2,.dd-tip{display:none}
+ .dd-name{font-size:17px;margin:0 0 6px;min-height:0}
+ .dd-num{font-size:12px}
+ .dd-done{position:absolute;inset-inline:0;bottom:6px;margin:0}
 }
 /* ====== (إلى هنا) ====== */
 </style>
@@ -60,27 +61,24 @@ h1,h2{font-family:"El Messiri",Tajawal,sans-serif;line-height:1.35;color:var(--d
 <header class="intro">
   <div>
     <h1>من خط القلم إلى الفستان</h1>
-    <p>كل سحبة للشاشة ترسم جزء صغير من فستان السهرة… كمّلي للنهاية وشوفي النتيجة.</p>
-    <div class="hint">اسحبي للأسفل ↓</div>
+    <p>كل سحبة صغيرة ترسم خط جديد أو ضربة فرشاة… كمّلي على راحتج وشوفي الموديل تنرسم من الصفر.</p>
+    <div class="hint">اسحبي لتحت ↓</div>
   </div>
 </header>
 
-<!-- ====== قسم رسم الفستان ====== -->
-<section class="dd" data-dress-draw="" aria-label="رسم فستان سهرة خطوة بخطوة">
+<!-- ====== قسم رسم الموديل ====== -->
+<section class="dd" data-dress-draw="" aria-label="رسم موديل بفستان سهرة ضربة بضربة">
   <div class="dd-sticky">
     <div class="dd-stage">
       <canvas class="dd-gl"></canvas>
-      <canvas class="dd-pen"></canvas>
+      <canvas class="dd-tool"></canvas>
     </div>
-    <div class="dd-side">
+    <div class="dd-side" aria-live="polite">
       <h2>شلون ينرسم الفستان؟</h2>
-      <ol class="dd-steps">
-        <li>خطوط القلم الأولى</li>
-        <li>الطيّات والظلال</li>
-        <li>الألوان المائية</li>
-        <li>لمسات الذهب</li>
-      </ol>
-      <div class="dd-bar"><i></i></div>
+      <div class="dd-num">الخطوة 1 من 14</div>
+      <div class="dd-name">خطوط التوزيع والنِّسب</div>
+      <div class="dd-segs"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <p class="dd-tip">اسحبي لفوق إذا تريدين ترجعين خطوة، والرسم ينمسح بنفس الترتيب.</p>
       <p class="dd-done">اكتمل الرسم ✦</p>
     </div>
   </div>
