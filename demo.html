@@ -7,12 +7,12 @@
 <title>برنامج الباترونات — نسخة تجريبية | مؤمل الحطاب</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--rose:#8d6365;--deep:#5c3c3f;--cream:#f6ecdd;--paper:#fbf5ec;--ink:#3b2527;--gold:#e9cfa6;--line:rgba(141,99,101,.35)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-body{font-family:Tajawal,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:16px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:clip}
-h1,h2,h3{font-family:"El Messiri",Tajawal,sans-serif;line-height:1.3}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:16px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic",Vazirmatn,sans-serif;line-height:1.3}
 a{color:inherit;text-decoration:none}
 @media print{body{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -24,21 +24,21 @@ header h1{font-size:28px}
 header p{opacity:.92;font-size:15px}
 .tag{display:inline-block;background:var(--cream);color:var(--deep);font-weight:800;font-size:13px;border-radius:30px;padding:3px 12px;margin-top:10px}
 main{max-width:980px;margin:0 auto;padding:18px 16px 120px}
-.lbl{font-family:"El Messiri";font-weight:700;font-size:19px;color:var(--deep);margin:18px 0 10px;display:flex;align-items:center;gap:8px}
-.lbl b{width:28px;height:28px;border-radius:50%;background:var(--rose);color:var(--cream);display:grid;place-items:center;font-size:15px;font-family:Tajawal}
+.lbl{font-family:"Noto Kufi Arabic";font-weight:700;font-size:19px;color:var(--deep);margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.lbl b{width:28px;height:28px;border-radius:50%;background:var(--rose);color:var(--cream);display:grid;place-items:center;font-size:15px;font-family:Vazirmatn}
 .types{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .types::-webkit-scrollbar{display:none}
-.types button{flex:none;width:104px;border:1.5px dashed var(--line);background:#fff;border-radius:16px;padding:10px 6px;font:700 14px Tajawal;color:var(--deep);cursor:pointer}
+.types button{flex:none;width:104px;border:1.5px dashed var(--line);background:#fff;border-radius:16px;padding:10px 6px;font:700 14px Vazirmatn;color:var(--deep);cursor:pointer}
 .types button svg{width:46px;height:56px;color:var(--rose);display:block;margin:0 auto 4px}
 .types button.on{background:var(--rose);color:var(--cream);border-style:solid;border-color:var(--rose)}
 .types button.on svg{color:var(--cream)}
 .sizes{display:flex;flex-wrap:wrap;gap:8px}
-.sizes button{width:52px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 16px Tajawal;color:var(--deep);cursor:pointer}
+.sizes button{width:52px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 16px Vazirmatn;color:var(--deep);cursor:pointer}
 .sizes button.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
 .view{margin-top:16px;background:#fff;border:1.5px dashed var(--line);border-radius:20px;position:relative;overflow:hidden}
 .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px dashed var(--line);flex-wrap:wrap}
 .bar .t{flex:1;font-weight:800;color:var(--deep)}
-.bar button{width:44px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font:800 20px Tajawal;color:var(--deep);cursor:pointer}
+.bar button{width:44px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font:800 20px Vazirmatn;color:var(--deep);cursor:pointer}
 .canvas{overflow:auto;-webkit-overflow-scrolling:touch;max-height:72vh;direction:ltr}
 .pcs{display:flex;gap:18px;padding:16px;align-items:flex-start;width:max-content;transform-origin:0 0}
 .pc{text-align:center}
@@ -46,7 +46,7 @@ main{max-width:980px;margin:0 auto;padding:18px 16px 120px}
 .pc small{display:block;font-size:12.5px;color:#8a6f70;margin-bottom:6px}
 .pc svg{display:block;height:auto;border-radius:8px;background:#fff;pointer-events:none}
 .wm{position:absolute;inset:52px 0 0;pointer-events:none;display:grid;place-items:center;overflow:hidden}
-.wm span{transform:rotate(-28deg);font:800 30px "El Messiri",Tajawal;color:rgba(141,99,101,.13);white-space:nowrap;line-height:2.2;text-align:center}
+.wm span{transform:rotate(-28deg);font:800 30px "Noto Kufi Arabic",Vazirmatn;color:rgba(141,99,101,.13);white-space:nowrap;line-height:2.2;text-align:center}
 .load{padding:60px 16px;text-align:center;color:#8a6f70}
 .info{display:grid;gap:10px;margin-top:14px}
 @media(min-width:760px){.info{grid-template-columns:repeat(3,minmax(0,1fr))}}
