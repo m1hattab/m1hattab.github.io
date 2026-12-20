@@ -24,9 +24,9 @@ h1,h2{font-family:"El Messiri",Tajawal,sans-serif;line-height:1.35;color:var(--d
 .outro a{display:inline-block;margin-top:22px;background:var(--rose);color:var(--paper);padding:12px 26px;border-radius:40px;text-decoration:none;font-weight:700}
 
 /* ====== قسم رسم الموديل (انسخي من هنا) ====== */
-.dd{--dd-paper:#fcf7ef;position:relative;height:7200svh;background:#f2e8db}
+.dd{--dd-paper:#fcf7ef;position:relative;height:18000svh;background:#f2e8db}
 .dd-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,60px);padding:14px 16px;overflow:hidden}
-.dd-stage{position:relative;height:min(94svh,calc((100vw - 32px) * 1660 / 860));aspect-ratio:860/1660;flex:none}
+.dd-stage{position:relative;height:min(94svh,calc((100vw - 340px) * 1660 / 1000));aspect-ratio:1000/1660;flex:none}
 .dd-stage{border-radius:3px;box-shadow:0 1px 2px rgba(92,60,63,.12),0 10px 30px -8px rgba(92,60,63,.22);background:var(--dd-paper)}
 .dd-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:3px}
 .dd-tool{pointer-events:none}
@@ -46,7 +46,7 @@ h1,h2{font-family:"El Messiri",Tajawal,sans-serif;line-height:1.35;color:var(--d
 .dd-finished .dd-done{opacity:1}
 @media (max-width:720px){
  .dd-sticky{flex-direction:column;gap:6px;justify-content:center;padding:8px 12px}
- .dd-stage{height:min(80svh,calc((100vw - 24px) * 1660 / 860))}
+ .dd-stage{height:min(80svh,calc((100vw - 24px) * 1660 / 1000))}
  .dd-side{width:min(92vw,420px);text-align:center}
  .dd-side h2,.dd-tip{display:none}
  .dd-name{font-size:17px;margin:0 0 6px;min-height:0}

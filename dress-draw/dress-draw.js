@@ -30,7 +30,7 @@
     'ظل الأرض والرشّات'
   ];
   // حصة كل خطوة من طول السحب
-  var BUDGET = [0.03, 0.05, 0.05, 0.06, 0.07, 0.07, 0.04, 0.07, 0.08, 0.12, 0.10, 0.09, 0.08, 0.09];
+  var BUDGET = [0.025, 0.045, 0.045, 0.06, 0.055, 0.07, 0.035, 0.08, 0.075, 0.14, 0.125, 0.125, 0.05, 0.07];
   var DONE_AT = 0.88;       // الرسم يكمل عند 88% من القسم، والباقي يبقى ثابت
   var FOLLOW = 9;           // سرعة اللحاق بالسحب (كلما زاد صار أدق)
   var MAX_SPEED = 0.35;     // أقصى سرعة رسم (جزء من الرسم بالثانية) وقت السحب السريع
@@ -83,7 +83,7 @@
       if (stageFirst[st] < 0) stageFirst[st] = i; stageCount[st]++;
       var pts = [], x = 0, y = 0;
       for (var j = 4; j < r.length; j += 2) { x += r[j]; y += r[j + 1]; pts.push(x / 2, y / 2); }
-      var sp = kinds[i] === 3 ? pts : catmull(pts, kinds[i] === 0 ? 3 : 6);
+      var sp = kinds[i] === 3 ? pts : catmull(pts, kinds[i] === 0 ? 4 : 8);
       var L = 0;
       for (var q = 2; q < sp.length; q += 2) L += Math.hypot(sp[q] - sp[q - 2], sp[q + 1] - sp[q - 1]);
       spines[i] = new Float32Array(sp); lens[i] = kinds[i] === 3 ? widths[i] : Math.max(L, 0.5);
@@ -105,13 +105,13 @@
     var totalP = acc;
 
     /* ================= الهندسة ================= */
-    var FL = 12; // pos2, sp2(s,hw), tl2(t,len), info4(kind,param,op,seed), idx1, pad1
-    var buf = new Float32Array(totalVerts * FL);
+    var FL = 7; // 6 أرقام float (pos2, sp2, tl2) + 4 بايت (kind,param,op,seed) = 28 بايت للنقطة
+    var ab = new ArrayBuffer(totalVerts * FL * 4), buf = new Float32Array(ab), bytes = new Uint8Array(ab);
     var vStart = new Int32Array(NS + 1);
     var o = 0, vc = 0;
     function V(x, y, s, hw, t, L, kind, param, op, seed, idx) {
       buf[o++] = x; buf[o++] = y; buf[o++] = s; buf[o++] = hw; buf[o++] = t; buf[o++] = L;
-      buf[o++] = kind; buf[o++] = param; buf[o++] = op; buf[o++] = seed; buf[o++] = idx; buf[o++] = 0; vc++;
+      var b4 = o * 4; bytes[b4] = kind; bytes[b4 + 1] = param; bytes[b4 + 2] = Math.min(255, Math.round(op * 255)); bytes[b4 + 3] = Math.round(seed * 5); o++; vc++;
     }
     for (var i2 = 0; i2 < NS; i2++) {
       vStart[i2] = vc;
@@ -161,7 +161,7 @@
       'attribute vec2 aPos,aSp,aTl;attribute vec4 aInfo;',
       'uniform vec2 uSize;uniform vec3 uPal[8];',
       'varying vec2 vPos,vSp,vTl;varying vec4 vInfo;varying vec3 vCol;',
-      'void main(){vPos=aPos;vSp=aSp;vTl=aTl;vInfo=aInfo;',
+      'void main(){vPos=aPos;vSp=aSp;vTl=aTl;vInfo=vec4(aInfo.xy,aInfo.z/255.,aInfo.w/5.);',
       ' vCol=uPal[int(clamp(aInfo.y,0.,7.))];',
       ' gl_Position=vec4(aPos.x/uSize.x*2.-1.,1.-aPos.y/uSize.y*2.,0.,1.);}'
     ].join('\n');
@@ -251,8 +251,8 @@
     }
     var pStroke = program(strokeVS, strokeFS), pScreen = program(quadVS, screenFS), pCopy = program(quadVS, copyFS);
 
-    var vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
-    buf = null;
+    var vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, ab, gl.STATIC_DRAW);
+    buf = null; bytes = null; ab = null;
     var qbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qbo); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var locS = {
       aPos: gl.getAttribLocation(pStroke, 'aPos'), aSp: gl.getAttribLocation(pStroke, 'aSp'),
@@ -307,7 +307,7 @@
 
     /* ---- طبقات الرسم: طبقة رئيسية + نقاط حفظ عند بداية الخطوات الثقيلة (حتى المسح بالعكس يبقى سريع) ---- */
     function makeTarget(w, h) {
-      var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -325,7 +325,7 @@
       gl.enableVertexAttribArray(locS.aPos); gl.vertexAttribPointer(locS.aPos, 2, gl.FLOAT, false, B, 0);
       gl.enableVertexAttribArray(locS.aSp); gl.vertexAttribPointer(locS.aSp, 2, gl.FLOAT, false, B, 8);
       gl.enableVertexAttribArray(locS.aTl); gl.vertexAttribPointer(locS.aTl, 2, gl.FLOAT, false, B, 16);
-      gl.enableVertexAttribArray(locS.aInfo); gl.vertexAttribPointer(locS.aInfo, 4, gl.FLOAT, false, B, 24);
+      gl.enableVertexAttribArray(locS.aInfo); gl.vertexAttribPointer(locS.aInfo, 4, gl.UNSIGNED_BYTE, false, B, 24);
     }
     function unbindStroke() {
       gl.disableVertexAttribArray(locS.aPos); gl.disableVertexAttribArray(locS.aSp); gl.disableVertexAttribArray(locS.aTl); gl.disableVertexAttribArray(locS.aInfo);
