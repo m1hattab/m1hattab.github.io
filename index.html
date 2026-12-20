@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}
  background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
 .dash{border:1.5px dashed var(--line)}
 /* header */
-.top{position:absolute;top:0;inset-inline:0;z-index:5;padding:18px 0}
+.top{position:absolute;top:52px;inset-inline:0;z-index:5;padding:18px 0}
 .top .wrap{display:flex;justify-content:space-between;align-items:center}
 .brand{font-family:"El Messiri";font-size:15px;letter-spacing:3px;direction:ltr}
 .brand b{font-weight:700}
@@ -224,6 +224,19 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
 .model .ph{aspect-ratio:3/4;border-radius:14px;overflow:hidden;margin:-4px -4px 12px;background:#fff}
 .model .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block;transition:transform .6s}
 .model:hover .ph img{transform:scale(1.05)}
+.snav{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:9px 14px;background:rgba(251,245,236,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(141,99,101,.15)}
+.snav::-webkit-scrollbar{display:none}
+.snav a{flex:none;font:700 13.5px Tajawal,sans-serif;color:var(--deep);text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid rgba(141,99,101,.28);transition:.25s}
+.snav a.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.proof{background:var(--deep);color:var(--cream);padding:22px 0}
+.proof .wrap{display:grid;gap:10px}
+.pq{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px}
+.pq b{display:block;font-size:16px;color:var(--gold)}.pq span{font-size:12.5px;opacity:.75}
+.pqm{color:var(--cream);font-weight:700;font-size:14px;text-align:center;opacity:.9}
+.og{display:grid;gap:12px}@media(min-width:760px){.og{grid-template-columns:1fr 1fr}}
+.og div{background:rgba(255,255,255,.08);border:1px dashed rgba(233,207,166,.5);border-radius:16px;padding:16px;font-size:15px;line-height:1.8}
+.og b{display:block;color:var(--gold);font-size:17px;margin-bottom:2px}
+html{scroll-behavior:smooth}section[id],[id=free]{scroll-margin-top:58px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -242,6 +255,7 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
  <div class="brand"><b>M1</b>.HATTAB</div>
  <a class="ig" href="https://www.instagram.com/m1.hattab/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>m1.hattab</a>
 </div></header>
+<nav class="snav" id="snav"><a href="#free">الدرس المجاني</a><a href="#models">الموديلات</a><a href="#courses">الدورات</a><a href="#reviews">الآراء</a><a href="#price">السعر</a><a href="#join">الدفع</a><a href="#faq">أسئلة</a></nav>
 
 <!-- HERO -->
 <section class="hero bp">
@@ -272,6 +286,16 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
  <div class="stat rv"><b>30</b><span>موديل تطبيقي</span></div>
  <div class="stat rv"><b>سنة</b><span>متابعة وتصحيح</span></div>
 </div></div>
+
+<!-- PROOF -->
+<section class="proof">
+ <div class="wrap">
+  <div class="pq"><b>«شرحك ولا غلطة، توصل المعلومة بسهولة»</b><span>طالبة بعد شهر من الاشتراك</span></div>
+  <div class="pq"><b>«مبلغ الدورة زهيد مقابل اللي تقدمه»</b><span>طالبة بالدورة</span></div>
+  <div class="pq"><b>«ما ندمت على الاشتراك»</b><span>طالبة بالدورة</span></div>
+  <a class="pqm" href="#reviews">اقري كل الآراء ←</a>
+ </div>
+</section>
 
 <!-- GALLERY -->
 <section data-next="نماذج من المنهاج" class="gal bp" id="gallery">
@@ -374,6 +398,20 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
     <div class="ph"><img src="il_corset.jpg" alt="الكورساج" loading="lazy"></div>
     <h3>الكورساج</h3>
    </div>
+  </div>
+ </div>
+</section>
+
+<!-- OUTCOMES -->
+<section data-next="بعد الدورة" class="bp outc">
+ <div class="wrap rv">
+  <span class="eyebrow">AFTER THE COURSE</span>
+  <h2 class="title">بعد الدورة… شنو تكدرين تسوين؟</h2>
+  <div class="og">
+   <div><b>تخيطين لنفسج ولأهلج</b>بمقاسات مضبوطة بنظام 21 قياس، بدل ما تدورين على خياطة.</div>
+   <div><b>تستلمين طلبيات من بيتج</b>مثل طالبة بدت تخيط دشاديش بيت، وبعد أول فستان صارت تجيها طلبيات.</div>
+   <div><b>تفتحين شغلج الخاص</b>بتصميم وتنفيذ فساتين السهرة والزفاف والطقوم والكورساج.</div>
+   <div><b>ما تبقين وحدج</b>أدعم طالباتي إعلامياً وتعليمياً، وأوفر فرص عمل لكل الطالبات.</div>
   </div>
  </div>
 </section>
@@ -509,6 +547,8 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
   <span class="eyebrow rv">FAQ</span>
   <h2 class="title rv">أسئلة تتكرر</h2>
   <div class="rv">
+  <details><summary>شلون أضمن إن فلوسي توصلك؟</summary><p>تواصلي ويّاي أول على حسابي الرسمي m1.hattab أو الواتساب الموجود بالموقع، وحوّلي على رقم البطاقة اللي بالموقع فقط، وأرسلي صورة التحويل وأتأكد من الاستلام بنفسي.</p></details>
+  <details><summary>شكد وقت أحتاج باليوم؟</summary><p>على راحتج. الدروس مسجلة وتبقى إلج مدى الحياة، فتكدرين تدرسين نص ساعة أو ساعتين حسب وقتج.</p></details>
   <details><summary>ما عندي أي خبرة، أكدر أشترك؟</summary><p>أكيد. الدورة تبدي من الأساسيات خطوة بخطوة لحد الاحتراف، وأول 15 ساعة تعطيج أساس عملي تبدين بيه التنفيذ.</p></details>
   <details><summary>الدروس مباشرة لو مسجلة؟</summary><p>مسجلة بجودة عالية، تشوفيها بالوقت اللي يناسبج ومن أي مكان، وتبقى إلك مدى الحياة.</p></details>
   <details><summary>شلون تصير المتابعة؟</summary><p>أتابعج وأشرف عليج لمدة سنة كاملة: أجاوب أسئلتج وأصحح أخطاء تمارينج، وإنتِ تحددين مواعيد المتابعة حسب وقتج.</p></details>
@@ -564,6 +604,10 @@ addEventListener('scroll',upd,{passive:true});upd();
 {const c=document.getElementById('copy');c.onclick=async()=>{try{await navigator.clipboard.writeText('910197248792');c.textContent='تم النسخ ✓';}catch(e){c.textContent='910197248792';}setTimeout(()=>c.textContent='نسخ الرقم',2500);};}
 // فتح سؤال واحد فقط في كل مرة
 document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false;});}));
+
+// شريط الأقسام يتلوّن حسب القسم
+{const links=[...document.querySelectorAll('.snav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id='#'+en.target.id;links.forEach(a=>{const on=a.getAttribute('href')===id;a.classList.toggle('on',on);if(on){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}})}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(x=>so.observe(x));}
 </script>
 </body>
 </html>
