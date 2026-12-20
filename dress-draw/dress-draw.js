@@ -180,7 +180,9 @@
       '  float core=1.-smoothstep(.3,1.,d);',
       '  float gr=N(vPos/2.3+sv)*.6+N2(vPos/11.)*.4;',
       '  a=op*core*(.5+.75*gr);',
-      '  if(param>.5){float sk=1.-texture2D(uSketch,uv).r;a*=clamp(.5+sk*1.5,0.,1.25);}',
+      '  float sk=1.-texture2D(uSketch,uv).r;',
+      '  if(param>1.5){a=.42*op*(1.-smoothstep(.5,1.,d))*pow(clamp(sk*1.15-.08,0.,1.),1.3)*(.7+.5*gr);}',
+      '  else if(param>.5){a*=clamp(.5+sk*1.5,0.,1.25);}',
       '  c=vec3(.25,.21,.23);',
       ' }else{',                                         // فرشاة
       '  float rag=N(vPos/34.+sv)*.55+N2(vPos/8.+sv)*.45;',
