@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>من خط القلم إلى الفستان | مؤمل الحطاب</title>
+<meta name="description" content="اسحبي الشاشة وشوفي فستان السهرة ينرسم خطوة بخطوة: خطوط القلم، الظلال، الألوان المائية ولمسات الذهب.">
+<meta name="theme-color" content="#7f5658">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#8d6365;--deep:#5c3c3f;--ink:#3b2527;--paper:#fbf5ec;--gold:#e9cfa6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"El Messiri",Tajawal,sans-serif;line-height:1.35;color:var(--deep)}
+.intro,.outro{min-height:88svh;display:grid;place-items:center;text-align:center;padding:40px 22px}
+.intro p,.outro p{max-width:30ch;margin:12px auto 0;opacity:.8}
+.hint{margin-top:34px;font-size:14px;opacity:.65;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.outro a{display:inline-block;margin-top:22px;background:var(--rose);color:var(--paper);padding:12px 26px;border-radius:40px;text-decoration:none;font-weight:700}
+
+/* ====== قسم رسم الفستان (انسخي من هنا) ====== */
+.dd{--dd-paper:#fbf5ec;position:relative;height:720svh;background:var(--dd-paper)}
+.dd-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,56px);padding:16px;overflow:hidden}
+.dd-stage{position:relative;height:min(90svh,calc((100vw - 32px) * 1265 / 756));aspect-ratio:756/1265;flex:none}
+.dd-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dd-stage::after{content:"جارٍ تحضير الورق…";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#8d6365;transition:opacity .6s}
+.dd-ready .dd-stage::after{opacity:0}
+.dd-fallback .dd-stage{background:url(color.jpg) center/contain no-repeat}
+.dd-fallback .dd-stage::after,.dd-fallback canvas{display:none}
+.dd-side{width:210px;flex:none}
+.dd-side h2{font-size:24px;margin-bottom:14px}
+.dd-steps{list-style:none;counter-reset:s}
+.dd-steps li{counter-increment:s;position:relative;padding:8px 34px 8px 0;font-size:15px;color:#3b2527;opacity:.38;transition:opacity .5s}
+.dd-steps li::before{content:counter(s);position:absolute;right:0;top:9px;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px}
+.dd-steps li.on{opacity:1;font-weight:700}
+.dd-steps li.done{opacity:.7}
+.dd-steps li.done::before{content:"✓";background:#8d6365;color:#fbf5ec;border-color:#8d6365}
+.dd-bar{margin-top:18px;height:2px;background:rgba(141,99,101,.18);border-radius:2px;overflow:hidden}
+.dd-bar i{display:block;height:100%;background:#8d6365;transform:scaleX(0);transform-origin:right}
+.dd-done{margin-top:16px;font-size:14px;color:#8d6365;opacity:0;transition:opacity .8s}
+.dd-finished .dd-done{opacity:1}
+@media (max-width:720px){
+ .dd-sticky{flex-direction:column;gap:8px;justify-content:center}
+ .dd-stage{height:min(78svh,calc((100vw - 32px) * 1265 / 756))}
+ .dd-side{width:auto;text-align:center}
+ .dd-side h2,.dd-done{display:none}
+ .dd-steps{display:flex;gap:6px;justify-content:center}
+ .dd-steps li{padding:0;font-size:0}
+ .dd-steps li::before{position:static;width:22px;height:22px;font-size:11px}
+ .dd-steps li.on{font-size:13px;display:flex;align-items:center;gap:6px}
+ .dd-bar{width:60vw;margin:8px auto 0}
+}
+/* ====== (إلى هنا) ====== */
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <div>
+    <h1>من خط القلم إلى الفستان</h1>
+    <p>كل سحبة للشاشة ترسم جزء صغير من فستان السهرة… كمّلي للنهاية وشوفي النتيجة.</p>
+    <div class="hint">اسحبي للأسفل ↓</div>
+  </div>
+</header>
+
+<!-- ====== قسم رسم الفستان ====== -->
+<section class="dd" data-dress-draw="" aria-label="رسم فستان سهرة خطوة بخطوة">
+  <div class="dd-sticky">
+    <div class="dd-stage">
+      <canvas class="dd-gl"></canvas>
+      <canvas class="dd-pen"></canvas>
+    </div>
+    <div class="dd-side">
+      <h2>شلون ينرسم الفستان؟</h2>
+      <ol class="dd-steps">
+        <li>خطوط القلم الأولى</li>
+        <li>الطيّات والظلال</li>
+        <li>الألوان المائية</li>
+        <li>لمسات الذهب</li>
+      </ol>
+      <div class="dd-bar"><i></i></div>
+      <p class="dd-done">اكتمل الرسم ✦</p>
+    </div>
+  </div>
+</section>
+<script src="dress-draw.js" defer></script>
+<!-- ====== نهاية القسم ====== -->
+
+<footer class="outro">
+  <div>
+    <h2>تعلّمي ترسمين هيج</h2>
+    <p>رسم الأزياء خطوة بخطوة ضمن دورة تصميم وتنفيذ الفساتين.</p>
+    <a href="/#courses">شوفي الدورات</a>
+  </div>
+</footer>
+
+</body>
+</html>
