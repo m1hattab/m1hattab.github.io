@@ -281,6 +281,23 @@ html{scroll-behavior:smooth}section[id],[id=free]{scroll-margin-top:58px}
 .ddi p{max-width:34ch;margin:10px auto 0;color:#3b2527;opacity:.8}
 .ddi .hint2{margin-top:22px;font-size:14px;color:#8d6365;opacity:.8;animation:bob 1.6s ease-in-out infinite}
 body.dd-on .fab,body.dd-on .bar,body.dd-on .more{opacity:0;pointer-events:none}
+
+/* فيديو شرح برنامج الباترونات */
+.appvid{position:relative;width:170px;aspect-ratio:9/16;border:0;padding:0;border-radius:24px;overflow:hidden;cursor:pointer;justify-self:center;background:var(--deep);box-shadow:0 18px 36px -14px rgba(40,15,18,.65),0 0 0 4px #fff,0 0 0 6px var(--rose);animation:vfloat 3.2s ease-in-out infinite}
+.appvid video{width:100%;height:100%;object-fit:cover;display:block}
+.appvid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(60,30,33,.75),transparent 45%)}
+.appvid .pl{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:rgba(251,245,236,.95);display:grid;place-items:center;z-index:2;box-shadow:0 8px 20px rgba(40,15,18,.4)}
+.appvid .pl svg{width:30px;height:30px;fill:var(--rose);margin-inline-start:-4px}
+.appvid .pl i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(251,245,236,.9);animation:vpulse 1.8s ease-out infinite}
+.appvid .vchip{position:absolute;bottom:10px;left:8px;right:8px;z-index:2;background:var(--gold);color:var(--deep);font:800 13px Tajawal,sans-serif;border-radius:20px;padding:6px 4px;text-align:center;white-space:nowrap}
+@keyframes vpulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes vfloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.appvid,.appvid .pl i{animation:none}}
+.vmod{position:fixed;inset:0;z-index:60;background:rgba(30,16,18,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.vmod.on{display:flex}
+.vmod video{max-height:calc(100svh - 150px);max-width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.vmod .x{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,245,236,.95);color:var(--deep);font-size:24px;line-height:1;cursor:pointer}
+.vmod .cta{background:var(--gold);color:var(--deep)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -574,7 +591,11 @@ body.dd-on .fab,body.dd-on .bar,body.dd-on .more{opacity:0;pointer-events:none}
 <section data-next="برنامج الباترونات" class="app light bp" id="app">
  <div class="wrap">
   <div class="appbox rv">
-   <div class="appic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8l8 5h12l8-5 6 18-8 5v25H20V31l-8-5z"/><path d="M32 13v43" stroke-dasharray="3 4"/><path d="M38 40l8 8M46 40l-8 8"/></svg></div>
+   <button class="appvid" type="button" id="appvid" aria-label="شوفي فيديو شرح برنامج الباترونات">
+    <video src="media/patterns-preview.mp4" poster="media/patterns-guide.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <span class="pl"><i></i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+    <span class="vchip">▶ شوفي شلون يشتغل</span>
+   </button>
    <div>
     <span class="badge2">هدية للخريجات • خصم 50%</span>
     <h2 class="title">برنامج الباترونات</h2>
@@ -650,6 +671,11 @@ body.dd-on .fab,body.dd-on .bar,body.dd-on .more{opacity:0;pointer-events:none}
 
 <a class="fab" href="demo.html" aria-label="جرّبي برنامج الباترونات"><span class="i"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8l8 5h12l8-5 6 18-8 5v25H20V31l-8-5z"/><path d="M32 13v43" stroke-dasharray="4 5"/></svg></span>جرّبي البرنامج</a>
 
+<div class="vmod" id="vmod" role="dialog" aria-modal="true" aria-label="فيديو شرح برنامج الباترونات">
+ <button class="x" type="button" id="vmodx" aria-label="سدّ">×</button>
+ <video id="vmodv" src="media/patterns-guide.mp4" poster="media/patterns-guide.jpg" controls playsinline preload="none"></video>
+ <a class="cta" href="demo.html">جرّبي النسخة التجريبية مجاناً</a>
+</div>
 <button class="more" id="more" type="button"><span class="mt"><small>تحت</small><b id="moreT">نماذج من المنهاج</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 
 <div class="bar" id="bar">
@@ -681,6 +707,12 @@ document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>
 // شريط الأقسام يتلوّن حسب القسم
 {const links=[...document.querySelectorAll('.snav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
  const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id='#'+en.target.id;links.forEach(a=>{const on=a.getAttribute('href')===id;a.classList.toggle('on',on);if(on){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}})}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(x=>so.observe(x));}
+
+// فيديو شرح برنامج الباترونات: يفتح بنافذة ويشتغل بالصوت
+{const b=document.getElementById('appvid'),m=document.getElementById('vmod'),v=document.getElementById('vmodv');
+ const close=()=>{m.classList.remove('on');v.pause();document.body.style.overflow='';};
+ b.onclick=()=>{m.classList.add('on');document.body.style.overflow='hidden';v.currentTime=0;v.play().catch(()=>{});};
+ document.getElementById('vmodx').onclick=close;m.onclick=e=>{if(e.target===m)close();};addEventListener('keydown',e=>{if(e.key==='Escape')close();});}
 </script>
 <script src="draw/draw.js" defer></script>
 </body>
