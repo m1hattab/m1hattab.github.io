@@ -14,7 +14,7 @@ var parts=keys.map(function(k){var p=esc(k);if(isA.test(k[0]))p='(?<!['+AL+'])'+
 var RE;try{RE=new RegExp(parts.join('|'),'g');}catch(e){RE=new RegExp(keys.map(esc).join('|'),'g');}
 var HAS=/[\u0600-\u06FF]/;
 var EX={'العرض':['View','نمایش','پیشاندان']};function tx(s){if(!s||!HAS.test(s))return s;var t0=s.trim();if(EX[t0])return s.replace(t0,EX[t0][IX]);return s.replace(RE,function(m){var v=D[m];return v?v[IX]:m;});}
-function txHtml(h){return h.replace(/>([^<]+)</g,function(a,t){return '>'+tx(t)+'<';});}
+function txHtml(h){return h.replace(/>([^<]+)</g,function(a,t){return '>'+tx(t).replace(/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g,'&amp;')+'<';});}
 L.tx=tx;L.txHtml=txHtml;
 var de=document.documentElement;de.lang=lang==='ckb'?'ckb':lang;if(lang==='en')de.dir='ltr';
 var ATTR=['placeholder','title','aria-label'];
