@@ -160,9 +160,20 @@ section{padding:72px 0}
 @media(min-width:760px){.appbox{grid-template-columns:auto 1fr}}
 .appic{width:110px;height:110px;border-radius:30px;background:var(--rose);color:var(--cream);display:grid;place-items:center;justify-self:center;box-shadow:0 16px 30px -16px rgba(40,15,18,.6)}
 .appic svg{width:66px;height:66px}
+.appchip{display:inline-block;margin-top:12px;background:rgba(251,245,236,.14);border:1px solid rgba(251,245,236,.4);color:var(--cream);border-radius:30px;padding:7px 14px;font-size:13.5px;font-weight:700}
 .badge2{display:inline-block;background:var(--rose);color:var(--cream);font-weight:700;font-size:13.5px;border-radius:30px;padding:4px 14px;margin-bottom:8px}
 .appbox p{color:#5a4446;margin-bottom:18px}
 .appbox .cta{background:var(--deep);color:var(--cream)}
+.appf{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.appf li{position:relative;padding-inline-start:26px;color:#5a4446;font-size:15px;line-height:1.6}
+.appf li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--rose);color:var(--cream);font-size:12px;display:grid;place-items:center;margin-top:3px}
+.appnote{font-size:13.5px!important;opacity:.85;margin:12px 0 0!important}
+.appplans{display:grid;gap:10px;margin-top:16px;padding-top:16px;border-top:1.5px dashed rgba(141,99,101,.35)}
+.appplans div{background:#fbf5ec;border-radius:14px;padding:10px 14px}
+.appplans b{display:block;color:var(--deep);font-size:15px}
+.appplans span{display:block;font-size:13.5px;color:#5a4446;line-height:1.6}
+.appplans .wa2{display:block;text-align:center;border:1.5px solid var(--rose);color:var(--deep);border-radius:30px;padding:10px;font-weight:800;font-size:14px}
+.pay .card .num{position:static;width:auto;height:auto;border-radius:0;background:none;display:inline;top:auto;font:700 20px Tajawal}
 /* floating app icon */
 .fab{position:fixed;inset-inline-start:14px;bottom:92px;z-index:19;display:flex;align-items:center;gap:8px;background:var(--cream);color:var(--deep);border-radius:40px;padding:6px 14px 6px 6px;box-shadow:0 10px 24px -8px rgba(40,15,18,.6);font-weight:800;font-size:13.5px}
 .fab span.i{width:40px;height:40px;border-radius:50%;background:var(--rose);color:var(--cream);display:grid;place-items:center}
@@ -238,7 +249,7 @@ footer{background:var(--deep);text-align:center;padding:22px 0 100px;font-size:1
 .og b{display:block;color:var(--gold);font-size:17px;margin-bottom:2px}
 html{scroll-behavior:smooth}section[id],[id=free]{scroll-margin-top:58px}
 /* ====== قسم رسم الموديلات ====== */
-.dd{--dd-paper:#fcf7ef;position:relative;padding:0;height:60000svh;background:#f2e8db}
+.dd{--dd-paper:#fcf7ef;position:relative;padding:0;height:1200svh;background:#f2e8db}
 .dd-sticky{position:sticky;top:50px;height:calc(100svh - 50px);display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,60px);padding:14px 16px;overflow:hidden}
 .dd-stage{position:relative;height:min(calc(94svh - 50px),calc((100vw - 340px) * 2048 / 1152));aspect-ratio:1152/2048;flex:none;border-radius:3px;box-shadow:0 1px 2px rgba(92,60,63,.12),0 10px 30px -8px rgba(92,60,63,.22);background:var(--dd-paper) center/contain no-repeat}
 .dd-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:3px}
@@ -330,6 +341,7 @@ body.dd-on .fab,body.dd-on .bar,body.dd-on .more{opacity:0;pointer-events:none}
     <div class="pricechip"><s>250 ألف</s><b>150 ألف دينار</b>عرض مؤقت قد ينتهي بأي وقت</div>
    </div>
    <p class="hint">مقتنعة من هسه؟ <a class="js-sub" href="https://ig.me/m/m1.hattab" style="text-decoration:underline;font-weight:800;color:var(--gold)">احجزي مقعدج</a></p>
+   <a class="appchip" href="#app">✂️ جديد: برنامج يرسم الباترون حسب مقاسج — جرّبيه مجاناً</a>
   </div>
   <div class="portrait rv">
    <div class="outline"></div>
@@ -359,6 +371,37 @@ body.dd-on .fab,body.dd-on .bar,body.dd-on .more{opacity:0;pointer-events:none}
 </section>
 
 <!-- GALLERY -->
+<!-- PATTERN APP -->
+<section data-next="برنامج الباترونات" class="app light bp" id="app">
+ <div class="wrap">
+  <div class="appbox rv">
+   <button class="appvid" type="button" id="appvid" aria-label="شوفي فيديو شرح برنامج الباترونات">
+    <video src="media/patterns-preview.mp4" poster="media/patterns-guide.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <span class="pl"><i></i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+    <span class="vchip">▶ شوفي شلون يشتغل</span>
+   </button>
+   <div>
+    <span class="badge2">جديد • برنامج الباترونات</span>
+    <h2 class="title">برنامج الباترونات</h2>
+    <p>تكتبين مقاسج، والبرنامج يرسملج الباترون كامل بثواني — جاهز للطباعة على ورق A4 وبالقياس الحقيقي.</p>
+    <ul class="appf">
+     <li>كل الأقسام: الفساتين والكورساج، التنانير، البنطلون، الأكمام، الجاكيت والطقم، الدشداشة والقفطان والبشت، الأطفال والرجالي</li>
+     <li>القطع كاملة ويا القلابات وحواف الخياطة واتجاه الخيط</li>
+     <li>يحسبلج شكد تحتاجين قماش وشكد يكلف</li>
+     <li>بأربع لغات: العربية، الإنكليزية، الفارسية والكوردية</li>
+    </ul>
+    <a class="cta" href="demo.html">جرّبي البرنامج كامل مجاناً</a>
+    <p class="appnote">بالنسخة التجريبية كل شي يشتغل، بس التحميل والطباعة للمشتركات. خريجات الدورة ياخذنه بخصم 50%.</p>
+    <div class="appplans">
+     <div><b>البرنامج لوحده</b><span>للخياطات اللي يردن البرنامج بدون الدورة — اشتراك سنة.</span></div>
+     <div><b>اشتراك المصمم ✏️</b><span>تصممين موديلاتج بنفسج وتحفظينها بأرقام وترجعين إلها بأي وقت.</span></div>
+     <a class="wa2" href="https://wa.me/9647717541897?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A7%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A8%D8%A7%D8%AA%D8%B1%D9%88%D9%86%D8%A7%D8%AA">اسألي عن السعر على الواتساب</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section data-next="نماذج من المنهاج" class="gal bp" id="gallery">
  <div class="wrap">
   <div class="rv">
@@ -587,26 +630,6 @@ body.dd-on .fab,body.dd-on .bar,body.dd-on .more{opacity:0;pointer-events:none}
  </div>
 </section>
 
-<!-- PATTERN APP -->
-<section data-next="برنامج الباترونات" class="app light bp" id="app">
- <div class="wrap">
-  <div class="appbox rv">
-   <button class="appvid" type="button" id="appvid" aria-label="شوفي فيديو شرح برنامج الباترونات">
-    <video src="media/patterns-preview.mp4" poster="media/patterns-guide.jpg" muted loop playsinline autoplay preload="metadata"></video>
-    <span class="pl"><i></i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-    <span class="vchip">▶ شوفي شلون يشتغل</span>
-   </button>
-   <div>
-    <span class="badge2">هدية للخريجات • خصم 50%</span>
-    <h2 class="title">برنامج الباترونات</h2>
-    <p>برنامجي الخاص يرسم الباترون لحاله حسب المقاس: الجسم والفساتين، التنانير، البنطلون، الأكمام، الجاكيت، الدشداشة والقفطان والبشت، ملابس الأطفال والرجالي — ويا القلابات وحساب القماش. كل خريجة من الدورة تاخذه بخصم 50%.</p>
-    <p style="font-size:14px;opacity:.85">جرّبي النسخة الكاملة هسه: كل الموديلات والخيارات تشتغل، بس التحميل والطباعة للمشتركات.</p>
-    <a class="cta" href="demo.html">جرّبي البرنامج كامل مجاناً</a>
-   </div>
-  </div>
- </div>
-</section>
-
 <!-- FAQ -->
 <section data-next="الأسئلة المتكررة" class="light" id="faq">
  <div class="wrap faq">
@@ -695,7 +718,7 @@ addEventListener('scroll',upd,{passive:true});upd();
 // تلميح وجود تفاصيل بالأسفل: يختفي أول ما تبدي تنزل
 {const m=document.getElementById('more'),t=document.getElementById('moreT'),S=[...document.querySelectorAll('section[data-next]')];let nx=S[0];
  const f=()=>{const y=innerHeight*.45;nx=S.find(x=>x.getBoundingClientRect().top>y);
-  if(nx){t.textContent=nx.dataset.next;m.classList.remove('off')}else m.classList.add('off');
+  if(nx&&scrollY<innerHeight*.9){t.textContent=nx.dataset.next;m.classList.remove('off')}else m.classList.add('off');
   m.style.setProperty('--mb',bar.classList.contains('on')?'96px':'20px');};
  m.onclick=()=>nx&&nx.scrollIntoView({behavior:'smooth'});addEventListener('scroll',f,{passive:true});f();}
 // أزرار المعرض
