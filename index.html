@@ -310,6 +310,16 @@ body.dd-on .fab,body.dd-on .bar,body.dd-on .more{opacity:0;pointer-events:none}
 .vmod .x{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,245,236,.95);color:var(--deep);font-size:24px;line-height:1;cursor:pointer}
 .vmod .cta{background:var(--gold);color:var(--deep)}
 .appplans .pr{display:block;font-style:normal;font:700 17px "El Messiri";color:var(--rose);margin:4px 0 2px}
+.appplans .ap-note{background:#fbf5ec;border-radius:14px;padding:12px 14px}
+.appplans .ap-note b.i{display:inline;font-size:14px;color:var(--rose)}
+.ap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ap-grid .ap{position:relative;background:#fff;border:1.5px solid rgba(141,99,101,.25);border-radius:14px;padding:12px 6px 10px;text-align:center}
+.ap-grid .ap small{display:block;font-size:13px;color:#5a4446;font-weight:700}
+.ap-grid .ap strong{display:block;font:700 19px "El Messiri";color:var(--deep);margin:2px 0}
+.ap-grid .ap span{font-size:11.5px;line-height:1.4}
+.ap-grid .ap.best{border:2px solid var(--rose);background:#fbf5ec}
+.ap-grid .ap i{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--rose);color:#fff;font-style:normal;font-size:11px;font-weight:800;padding:1px 10px;border-radius:20px;white-space:nowrap}
+.appplans .ap-des{background:#fbf5ec;border-radius:14px;padding:10px 14px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -394,9 +404,13 @@ body.dd-on .fab,body.dd-on .bar,body.dd-on .more{opacity:0;pointer-events:none}
     <a class="cta" href="demo.html">جرّبي البرنامج كامل مجاناً</a>
     <p class="appnote">بالنسخة التجريبية كل شي يشتغل، بس التحميل والطباعة للمشتركات.</p>
     <div class="appplans">
-     <div><b>البرنامج لوحده</b><em class="pr">20 ألف / شهر · 150 ألف / سنة</em><span>للخياطات اللي يردن البرنامج بدون الدورة.</span></div>
-     <div><b>مدى الحياة ♾</b><em class="pr">500 ألف دينار — مرة وحدة</em><span>تدفعين مرة وحدة والبرنامج يبقى إلج، ويا كل التحديثات.</span></div>
-     <div><b>اشتراك المصمم ✏️</b><em class="pr">250 ألف دينار / سنة</em><span>تصممين موديلاتج بنفسج وتحفظينها بأرقام وترجعين إلها بأي وقت.</span></div>
+     <div class="ap-note"><b>الدورة والبرنامج شيئين منفصلين</b><span><b class="i">الدورة</b> = دروس تعلّمج التصميم والتنفيذ (اشتراكها 150 ألف مرة وحدة).<br><b class="i">البرنامج</b> = أداة ترسملج الباترونات وتطبعها بمقاسج. اشتراكه لوحده، وتختارين المدة اللي تناسبج:</span></div>
+     <div class="ap-grid">
+      <div class="ap"><small>شهر</small><strong>20 ألف</strong><span>تجربين البرنامج شهر</span></div>
+      <div class="ap best"><i>الأوفر</i><small>سنة</small><strong>150 ألف</strong><span>يعني 12.5 ألف بالشهر</span></div>
+      <div class="ap"><small>مدى الحياة</small><strong>500 ألف</strong><span>تدفعين مرة وحدة</span></div>
+     </div>
+     <div class="ap-des"><b>اشتراك المصمم ✏️ — 250 ألف / سنة</b><span>البرنامج كامل + خاصية تصميم موديلاتج بنفسج وحفظها بأرقام.</span></div>
      <a class="wa2" href="https://wa.me/9647717541897?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A7%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A8%D8%A7%D8%AA%D8%B1%D9%88%D9%86%D8%A7%D8%AA">اشتركي على الواتساب</a>
     </div>
    </div>
