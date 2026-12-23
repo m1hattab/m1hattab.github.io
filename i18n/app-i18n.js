@@ -21,10 +21,10 @@ var de=document.documentElement;de.lang=lang==='ckb'?'ckb':lang;if(lang==='en')d
 var ATTR=['placeholder','title','aria-label'];
 var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1};
 function doEl(el){if(el.nodeType!==1)return;if(SKIP[el.tagName])return;
- for(var i=0;i<ATTR.length;i++){var a=el.getAttribute(ATTR[i]);if(a&&HAS.test(a)){var b=tx(a);if(b!==a)el.setAttribute(ATTR[i],b);}}
- if(el.tagName==='INPUT'&&(el.type==='button'||el.type==='submit')&&HAS.test(el.value))el.value=tx(el.value);
+ for(var i=0;i<ATTR.length;i++){var a=el.getAttribute(ATTR[i]);if(a&&HAS.test(a)&&el['_tx'+i]!==a){var b=tx(a);el['_tx'+i]=b;if(b!==a)el.setAttribute(ATTR[i],b);}}
+ if(el.tagName==='INPUT'&&(el.type==='button'||el.type==='submit')&&HAS.test(el.value)&&el._txv!==el.value){el._txv=tx(el.value);el.value=el._txv;}
  if(lang==='en'&&el.getAttribute('dir')==='rtl'&&el.tagName!=='INPUT')el.setAttribute('dir','ltr');}
-function doText(n){var v=n.nodeValue;if(v&&HAS.test(v)){var w=tx(v);if(w!==v)n.nodeValue=w;}}
+var DN=new WeakMap();function doText(n){var v=n.nodeValue;if(!v||DN.get(n)===v||!HAS.test(v))return;var w=tx(v);DN.set(n,w);if(w!==v)n.nodeValue=w;}
 function walk(root){if(root.nodeType===3){var p=root.parentNode;if(p&&SKIP[p.tagName])return;doText(root);return;}
  if(root.nodeType!==1||SKIP[root.tagName])return;doEl(root);
  var tw=document.createTreeWalker(root,5,null),n;
