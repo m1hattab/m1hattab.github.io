@@ -51,7 +51,7 @@ img,video,svg{display:block;max-width:100%}a{color:inherit}ul,ol{list-style:none
 {"@type":"Question","name":"الدروس مباشرة لو مسجلة؟","acceptedAnswer":{"@type":"Answer","text":"مسجلة بجودة عالية، تشوفيها بالوقت اللي يناسبج وتبقى إلك مدى الحياة."}},
 {"@type":"Question","name":"شلون تصير المتابعة؟","acceptedAnswer":{"@type":"Answer","text":"متابعة وإشراف لمدة سنة كاملة مع تصحيح التمارين."}}]}]}
 </script>
-<script id="m1ver">(function(){var V="202612281201";function c(){fetch("/version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){try{if(sessionStorage.getItem("m1r")===t)return;sessionStorage.setItem("m1r",t);}catch(e){}location.reload();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(!document.hidden)c();});setTimeout(c,3000);})();</script></head>
+<script id="m1ver">(function(){var V="202612281213";function c(){fetch("/version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){try{if(sessionStorage.getItem("m1r")===t)return;sessionStorage.setItem("m1r",t);}catch(e){}location.reload();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(!document.hidden)c();});setTimeout(c,3000);})();</script></head>
 <body>
 
 <style>
@@ -104,12 +104,20 @@ button.vp{width:100%;height:100%;border:0;padding:0;background:none;cursor:point
 .fl li{background:var(--cream);border-radius:14px;padding:15px 18px;line-height:1.7}.fl b{display:block;color:var(--wine);font-size:19px;font-weight:800}
 </style>
 <svg class="thr" viewBox="0 0 400 74" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-5 40C60 -10 110 90 180 38S300 0 405 44"/></svg>
-<section class="pp gr free pad" id="free"><div class="in"><div class="bx pop">
- <h2>خايفة ما تتعلمين أونلاين؟</h2><p>هذا أكثر سؤال يوصلني. شوفي درس حقيقي واحكمي بنفسج.</p>
- <span class="tg">درس مجاني من الدورة، 15 دقيقة</span>
- <div class="vfr"><button class="vp" id="les" type="button" data-v="https://player.vimeo.com/video/1248102597?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;autoplay=1"><img loading="lazy" src="lesson.jpg" alt="لقطة من الدرس: رسم الباترون على الورق"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></i><b>شغّلي الدرس المجاني</b></button></div>
- <p style="margin-top:14px;font-size:15.5px">هذا جزء من نص دروس صناعة فستان. الهدف تشوفين أسلوب الشرح والدقة والتصوير.</p>
- <ul class="fl"><li><b>تعيدين الدرس شكد ما تحتاجين</b>بالحضوري الشرح يمر مرة وحدة، هنا ترجعين لأي خطوة.</li><li><b>ما تتعلمين وحدج</b>ترسلين شغلج وأتابعه وياج بنفسي سنة كاملة.</li></ul>
+<style>
+.cue{background:var(--pink)!important;padding-block:34px 40px}
+.cue .cb{max-width:620px;margin:auto;background:var(--paper);border:2px dashed var(--rose);border-radius:22px;padding:24px max(4vw,20px) 18px;text-align:center;box-shadow:0 16px 40px -20px #5c3c3f66}
+.cue .cb b{display:block;font:700 clamp(24px,5.4vw,32px)/1.4 "El Messiri",serif;color:var(--wine)}
+.cue .cb p{margin:8px 0 6px;font-size:18px;line-height:1.75;color:var(--ink)}
+.cue .ar{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--wine);color:var(--cream);font-size:24px;margin-top:6px;animation:cuea 1.6s ease-in-out infinite}
+@keyframes cuea{50%{transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.cue .ar{animation:none}}
+</style>
+<section class="pp gr cue" aria-label="ملاحظة عن الدرس المجاني"><div class="in"><div class="cb pop">
+ <span class="tg" style="margin-top:0">🎬 الدرس المجاني بآخر الصفحة</span>
+ <b>اقري التفاصيل أول</b>
+ <p>كل قسم هنا يجاوب سؤال يدور براسج. اقريهن بالترتيب، ومن توصلين للدرس تفهمين كل خطوة بيه.</p>
+ <span class="ar" aria-hidden="true">↓</span>
 </div></div></section>
 
 <style>
@@ -304,6 +312,13 @@ body.dd-on .fab,body.dd-on .bar,body.dd-on .more{opacity:0;pointer-events:none}
 .dd-finished .py{opacity:0;pointer-events:none}.dd-btn{background:var(--wine)}
 @media(max-width:760px){.dd-stage{height:min(calc(100svh - 300px),calc((100vw - 24px)*2048/1152))}}
 </style>
+<section class="pp gr free pad" id="free"><div class="in"><div class="bx pop">
+ <h2>خايفة ما تتعلمين أونلاين؟</h2><p>هذا أكثر سؤال يوصلني. شوفي درس حقيقي واحكمي بنفسج.</p>
+ <span class="tg">درس مجاني من الدورة، 15 دقيقة</span>
+ <div class="vfr"><button class="vp" id="les" type="button" data-v="https://player.vimeo.com/video/1248102597?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;autoplay=1"><img loading="lazy" src="lesson.jpg" alt="لقطة من الدرس: رسم الباترون على الورق"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></i><b>شغّلي الدرس المجاني</b></button></div>
+ <p style="margin-top:14px;font-size:15.5px">هذا جزء من نص دروس صناعة فستان. الهدف تشوفين أسلوب الشرح والدقة والتصوير.</p>
+ <ul class="fl"><li><b>تعيدين الدرس شكد ما تحتاجين</b>بالحضوري الشرح يمر مرة وحدة، هنا ترجعين لأي خطوة.</li><li><b>ما تتعلمين وحدج</b>ترسلين شغلج وأتابعه وياج بنفسي سنة كاملة.</li></ul>
+</div></div></section>
 <section class="ddi"><h2>اسحبي، ومع كل فستان ينرسم تعرفين خطوة من طريقة الاشتراك والدفع</h2><p>أربع فساتين، أربع خطوات.</p><div class="hint2">اسحبي لتحت ↓</div><a class="txt" href="#join" style="color:var(--deep)">أريد الخطوات مباشرة</a></section>
 <section class="dd" id="draw" data-dress-draw aria-label="رسم أربع موديلات بفساتين سهرة جزء بجزء">
   <div class="dd-sticky">
