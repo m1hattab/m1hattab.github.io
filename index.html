@@ -51,7 +51,7 @@ img,video,svg{display:block;max-width:100%}a{color:inherit}ul,ol{list-style:none
 {"@type":"Question","name":"الدروس مباشرة لو مسجلة؟","acceptedAnswer":{"@type":"Answer","text":"مسجلة بجودة عالية، تشوفينها بالوقت اللي يناسبج وتبقى إلج مدى الحياة."}},
 {"@type":"Question","name":"شلون تصير المتابعة؟","acceptedAnswer":{"@type":"Answer","text":"متابعة وإشراف لمدة سنة كاملة مع تصحيح التمارين."}}]}]}
 </script>
-<script id="m1ver">(function(){var V="202612281234";function c(){fetch("/version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){try{if(sessionStorage.getItem("m1r")===t)return;sessionStorage.setItem("m1r",t);}catch(e){}location.reload();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(!document.hidden)c();});setTimeout(c,3000);})();</script></head>
+<script id="m1ver">(function(){var V="202612291150";function c(){fetch("/version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){try{if(sessionStorage.getItem("m1r")===t)return;sessionStorage.setItem("m1r",t);}catch(e){}location.reload();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(!document.hidden)c();});setTimeout(c,3000);})();</script></head>
 <body>
 
 <style>
@@ -581,7 +581,7 @@ const pat=()=>{const s=$('sz').value;$('so').value=s;const p=D[g]?.[s];if(!p)ret
 $('sz').oninput=pat;$('gs').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;Q('#gs button').forEach(k=>k.setAttribute('aria-pressed',k===b));pat()};
 pat();let got=0;const need=()=>{if(got)return;got=1;pre.poster=pre.dataset.p;pre.src='pre.mp4';fetch('patterns.json').then(r=>r.json()).then(d=>{D=d;pat()}).catch(()=>{got=0})};
 // اشتراكات التطبيق
-const P=[['شهر','تجربينه شهر','20 ألف'],['سنة','يعني 12.5 ألف بالشهر','150 ألف'],['مدى الحياة','تدفعين مرة وحدة','500 ألف'],['شهر، اشتراك المصمم','تصممين موديلاتج، والنماذج من الصور مجاناً','40 ألف'],['سنة، اشتراك المصمم','تصممين موديلاتج، والنماذج من الصور مجاناً','300 ألف'],['مدى الحياة، اشتراك المصمم','تدفعين مرة وحدة، وكل خاصيات المصمم','مليون']];
+const P=[['شهر','تجربينه شهر','20 ألف'],['سنة','يعني 12.5 ألف بالشهر','150 ألف'],['مدى الحياة','تدفعين مرة وحدة','500 ألف'],['سنة، اشتراك المصمم','تصممين موديلاتج، والنماذج من الصور مجاناً','300 ألف'],['مدى الحياة، اشتراك المصمم','تدفعين مرة وحدة، وكل خاصيات المصمم','مليون']];
 $('pl').insertAdjacentHTML('beforeend',P.map((p,i)=>`<label><input type="radio" name="pl" id="pl${i}" value="${i}"${i==1?' checked':''}><span>${p[0]}<small>${p[1]}</small></span><strong>${p[2]}</strong></label>`).join(''));
 const set=()=>{const p=P[document.querySelector('[name=pl]:checked').value];$('go').href=wa(`مرحبا، اريد اشترك بتطبيق الحطاب باترون: ${p[0]} (${p[2]})`)};$('pl').onchange=set;set();
 mid();const H={'#app':[1],'#plans':[1,'p1'],'#gallery':[0,'track'],'#models':[0,'track'],'#courses':[0,'track'],'#price':[0,'p0'],'#reviews':[0,'reviews'],'#free':[0,'free'],'#join':[0,'join'],'#faq':[0,'faq'],'#draw':[0,'draw']}[location.hash];if(H){if(H[0])show(1);if(H[1])setTimeout(()=>$(H[1]).scrollIntoView({behavior:'instant'}),60)}dock();
